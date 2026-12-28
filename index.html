@@ -389,6 +389,11 @@ body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none
   border-color:rgba(255,255,255,.9);
   box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(63,147,163,.35), 0 0 0 1px rgba(88,14,57,.1), 0 16px 36px -24px rgba(88,14,57,.4);
 }
+/* light mode hover: purple text on blue */
+:root[data-theme="light"] .btn.ghost:hover, :root[data-theme="light"] .btn.ghost:focus-visible{color:#580E39; background:rgba(142,195,205,.45); border-color:#8EC3CD;}
+/* cursor gradient on buttons */
+.btn.ghost:hover, .btn.ghost:focus-visible{background:radial-gradient(150px circle at var(--bx,50%) var(--by,50%), rgba(142,195,205,.55), rgba(160,90,150,.35) 55%, rgba(88,14,57,.15)) !important; color:var(--text) !important; border-color:#8EC3CD !important;}
+[data-theme="light"] .btn.ghost:hover, [data-theme="light"] .btn.ghost:focus-visible{color:#580E39 !important;}
 </style>
 </head>
 <body>
@@ -1692,6 +1697,13 @@ updateNavSpy();
     el.addEventListener('pointercancel',off);
   });
 })();
+</script>
+<script>
+document.querySelectorAll('.btn.ghost').forEach(b=>b.addEventListener('pointermove',e=>{
+  const r=b.getBoundingClientRect();
+  b.style.setProperty('--bx',(e.clientX-r.left)+'px');
+  b.style.setProperty('--by',(e.clientY-r.top)+'px');
+}));
 </script>
 </body>
 </html>
