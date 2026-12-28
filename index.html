@@ -288,6 +288,50 @@ footer .wrap{display:flex; justify-content:center; text-align:center;}
   .hero-title .line span{animation:none; transform:none;}
   .ov-panel{transition:none;}
 }
+
+/* ---------------- THEME + GLASS ---------------- */
+:root{--accent:#8EC3CD; --accent2:#D98AB0; --glass:rgba(255,255,255,.06); --edge:rgba(255,255,255,.16); --shine:rgba(255,255,255,.18);}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#F7EDDE; --surface:#F1E4D0; --surface2:#E9D9C2;
+  --text:#21141A; --muted:#66525A; --line:#DBC8AE;
+  --accent:#580E39; --accent2:#8A2A5E; --on-accent:#F7EDDE;
+  --glass:rgba(255,255,255,.42); --edge:rgba(88,14,57,.14); --shine:rgba(255,255,255,.85);
+}
+body{background:var(--bg);}
+body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(600px 600px at 90% 5%, rgba(142,195,205,.22), transparent 65%),
+    radial-gradient(650px 650px at 5% 55%, rgba(88,14,57,.45), transparent 65%),
+    radial-gradient(500px 500px at 75% 95%, rgba(142,195,205,.16), transparent 65%);}
+[data-theme="light"] body::after{opacity:.6;}
+#about, #contact{background:transparent;}
+#contact::before{display:none;}
+.pcard, .skills-box, .ov-stat, .ov-choice, .ov-next, .ov-meta-grid, .tb-fields, .btn.ghost, .theme-btn{
+  background:var(--glass); border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(18px) saturate(180%); backdrop-filter:blur(18px) saturate(180%);
+  box-shadow:inset 0 1px 0 var(--shine), 0 12px 40px -18px rgba(0,0,0,.45);
+}
+.pcard, .skills-box, .ov-meta-grid, .tb-fields{border-radius:22px; padding:20px;}
+.ov-stat, .ov-choice, .ov-next{border-radius:20px;}
+.tb-field:first-child{border-top:0;}
+.tb-field:last-child{border-bottom:0;}
+[data-theme="light"] #nav, [data-theme="light"] .ov-top, [data-theme="light"] .ov-zoom-hint{background:rgba(247,237,222,.7);}
+[data-theme="light"] body::before{background-image:radial-gradient(rgba(88,14,57,.12) 1px, transparent 1px);}
+[data-theme="light"] :is(#about p, .contact-grid p, .skill-note, .ov-overview, .ov-block p, .ov-block li, .ov-part-body, .ov-tool p){color:#3D2C34;}
+[data-theme="light"] .skill-chips .chip{border-color:#BFA68C;}
+.theme-btn{border-radius:100px; color:var(--text); font:inherit; padding:6px 12px; cursor:pointer; white-space:nowrap;}
+.navlinks{align-items:center;}
+@media(max-width:420px){ .navlinks{gap:10px; font-size:12px;} .theme-btn{padding:4px 8px;} }
+
+/* blue in light mode */
+[data-theme="light"]{--line:#A9CDD2; --glass:rgba(142,195,205,.24); --edge:rgba(60,135,150,.35);}
+[data-theme="light"] body::after{opacity:1; background:radial-gradient(700px 700px at 90% 5%, rgba(142,195,205,.6), transparent 65%), radial-gradient(650px 650px at 5% 55%, rgba(88,14,57,.27), transparent 65%), radial-gradient(550px 550px at 75% 95%, rgba(142,195,205,.5), transparent 65%);}
+[data-theme="light"] .btn:not(.ghost), [data-theme="light"] .pcard-view{background:#8EC3CD; border-color:#8EC3CD; color:#580E39;}
+[data-theme="light"] .btn:not(.ghost):hover{background:#580E39; border-color:#580E39; color:#F7EDDE;}
+[data-theme="light"] .navlinks a.active::after, [data-theme="light"] .pcard h3{--accent:#3F93A3;}
+[data-theme="light"] .status .dot{background:#3F93A3; box-shadow:0 0 0 4px rgba(142,195,205,.45);}
+[data-theme="light"] .texp::before{border-color:#3F93A3; background:#8EC3CD;}
+[data-theme="light"] ::selection{background:#8EC3CD; color:#580E39;}
 </style>
 </head>
 <body>
@@ -1547,6 +1591,26 @@ experience.forEach((e,i)=>{
 /* ============ INIT ============ */
 applyImages();
 updateNavSpy();
+</script>
+<script>
+(function(){
+  const root=document.documentElement, btn=document.createElement('button');
+  btn.type='button'; btn.className='theme-btn';
+  function set(m){
+    root.dataset.theme=m;
+    btn.textContent=m==='light'?'☾ Dark':'☀ Light';
+    document.querySelector('meta[name="theme-color"]').content=m==='light'?'#F7EDDE':'#0A0A0C';
+  }
+  let saved='dark';
+  try{ saved=localStorage.getItem('theme')||'dark'; }catch(e){}
+  set(saved);
+  btn.addEventListener('click',()=>{
+    const next=root.dataset.theme==='light'?'dark':'light';
+    set(next);
+    try{ localStorage.setItem('theme',next); }catch(e){}
+  });
+  document.querySelector('.navlinks').appendChild(btn);
+})();
 </script>
 </body>
 </html>
