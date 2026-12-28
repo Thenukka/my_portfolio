@@ -332,6 +332,63 @@ body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none
 [data-theme="light"] .status .dot{background:#3F93A3; box-shadow:0 0 0 4px rgba(142,195,205,.45);}
 [data-theme="light"] .texp::before{border-color:#3F93A3; background:#8EC3CD;}
 [data-theme="light"] ::selection{background:#8EC3CD; color:#580E39;}
+
+/* interactive glossy glass */
+:root{--glass:rgba(255,255,255,.035); --gloss:rgba(255,255,255,.2);}
+:root[data-theme="light"]{--glass:rgba(142,195,205,.14); --gloss:rgba(255,255,255,.75);}
+.pcard, .skills-box, .ov-stat, .ov-choice, .ov-next, .tb-fields{
+  -webkit-backdrop-filter:blur(10px) saturate(200%); backdrop-filter:blur(10px) saturate(200%);
+  background:linear-gradient(135deg, var(--shine), transparent 35%, transparent 70%, var(--glass)), var(--glass);
+}
+.pcard, .ov-stat, .ov-choice, .tb-fields{position:relative;}
+:is(.pcard, .skills-box, .ov-stat, .ov-choice, .ov-next, .tb-fields)::after{
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+  background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%), var(--gloss), transparent 65%);
+}
+:is(.pcard, .skills-box, .ov-stat, .ov-choice, .ov-next, .tb-fields):hover::after{opacity:.6;}
+
+/* light reflecting off project cards */
+.pcard::before{content:''; position:absolute; inset:0; z-index:3; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .3s;
+  background:linear-gradient(115deg, transparent calc(var(--sweep,50%) - 22%), rgba(142,195,205,.2) var(--sweep,50%), rgba(142,195,205,.1) calc(var(--sweep,50%) + 8%), transparent calc(var(--sweep,50%) + 24%));}
+.pcard::after{z-index:3;}
+.pcard.lit::before{opacity:1;}
+.pcard.lit::after{opacity:.75;}
+.pcard.lit{border-color:var(--accent);}
+/* softer, bluer, slower */
+.pcard::before, .pcard::after{transition:opacity .8s;}
+.pcard::after{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(142,195,205,.3), transparent 65%);}
+.pcard.lit::after{opacity:.6;}
+.pcard.lit, .pcard:hover .pcard-imgwrap{border-color:#8EC3CD;}
+/* dark mode: faint, wide glow instead of a line */
+:root:not([data-theme="light"]) .pcard::before{background:linear-gradient(115deg, transparent calc(var(--sweep,50%) - 45%), rgba(142,195,205,.07) var(--sweep,50%), transparent calc(var(--sweep,50%) + 45%));}
+:root:not([data-theme="light"]) .pcard.lit::after{opacity:.4;}
+:root:not([data-theme="light"]) :is(.pcard.lit, .pcard:hover .pcard-imgwrap){border-color:rgba(142,195,205,.35);}
+/* subtle: no streak, small soft glow */
+.pcard::before{display:none;}
+.pcard::after{background:radial-gradient(180px circle at var(--mx,50%) var(--my,50%), rgba(142,195,205,.22), rgba(142,195,205,.07) 50%, transparent 100%) !important;}
+.pcard.lit::after{opacity:.55 !important;}
+[data-theme="light"] .pcard.lit::after{opacity:.9 !important;}
+:is(.pcard.lit, .pcard:hover .pcard-imgwrap){border-color:rgba(142,195,205,.35) !important;}
+.pcard:hover .pcard-imgwrap{box-shadow:0 18px 50px -34px rgba(142,195,205,.3) !important;}
+/* holographic foil cards */
+.pcard::before{display:block; inset:0; opacity:0; mix-blend-mode:color-dodge; transition:opacity .8s, background-position .6s ease-out;
+  background-image:linear-gradient(115deg, transparent 20%, rgba(142,195,205,.5) 36%, rgba(217,138,176,.4) 48%, rgba(255,230,170,.3) 56%, rgba(160,150,255,.4) 66%, transparent 82%);
+  background-size:250% 250%; background-position:var(--mx,50%) var(--my,50%);}
+.pcard.lit::before{opacity:.35;}
+[data-theme="light"] .pcard::before{mix-blend-mode:multiply;}
+[data-theme="light"] .pcard.lit::before{opacity:.3;}
+/* clear glass rather than frosted */
+.pcard, .skills-box, .ov-stat, .ov-choice, .ov-next, .ov-meta-grid, .tb-fields, .btn.ghost, .theme-btn{
+  -webkit-backdrop-filter:blur(2px) saturate(160%); backdrop-filter:blur(2px) saturate(160%);
+  background:linear-gradient(135deg, rgba(255,255,255,.11), rgba(255,255,255,.015) 28%, transparent 72%, rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 1px 0 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(142,195,205,.3), 0 16px 40px -24px rgba(0,0,0,.6);
+}
+[data-theme="light"] :is(.pcard, .skills-box, .ov-stat, .ov-choice, .ov-next, .ov-meta-grid, .tb-fields, .btn.ghost, .theme-btn){
+  background:linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.08) 30%, transparent 70%, rgba(142,195,205,.2));
+  border-color:rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(63,147,163,.35), 0 0 0 1px rgba(88,14,57,.1), 0 16px 36px -24px rgba(88,14,57,.4);
+}
 </style>
 </head>
 <body>
@@ -1610,6 +1667,30 @@ updateNavSpy();
     try{ localStorage.setItem('theme',next); }catch(e){}
   });
   document.querySelector('.navlinks').appendChild(btn);
+})();
+</script>
+<script>
+(function(){
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('.pcard').forEach(el=>{
+    function move(e){
+      const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--mx',x*100+'%');
+      el.style.setProperty('--my',y*100+'%');
+      el.style.setProperty('--sweep',x*100+'%');
+      el.classList.add('lit');
+      if(calm) return;
+      const max=el.classList.contains('wide')?4:7;
+      el.style.transitionDelay='0s';
+      el.style.transition='transform .6s ease-out';
+      el.style.transform=`perspective(900px) rotateX(${(0.5-y)*max}deg) rotateY(${(x-0.5)*max}deg) scale(1.008)`;
+    }
+    function off(){ el.classList.remove('lit'); el.style.transition='transform 1s ease'; el.style.transform=''; }
+    el.addEventListener('pointermove',move);
+    el.addEventListener('pointerdown',move);
+    el.addEventListener('pointerleave',off);
+    el.addEventListener('pointercancel',off);
+  });
 })();
 </script>
 </body>
