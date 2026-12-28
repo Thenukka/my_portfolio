@@ -406,6 +406,8 @@ body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none
   .grid-projects .pcard:not(:first-child) h3{font-size:26px;}
   .grid-projects .pcard:not(:first-child) p{font-size:14px; margin:10px 0 14px;}
 }
+.pcard p.res, .ov-body p.res{color:var(--text); font-size:14px; line-height:1.55; margin:0 0 16px; max-width:720px;}
+.res b{color:var(--accent);}
 </style>
 </head>
 <body>
@@ -439,7 +441,8 @@ body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none
       <p class="hero-sub">Mechanical engineering student at the University of Toronto. I design things that need to actually work — gearboxes, combat robots, load-bearing structures — then build them, break them, and figure out why.</p>
       <div class="hero-cta">
         <a class="btn" href="#projects">View projects →</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/thenukka-l/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/thenukka-l/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn ghost" href="mailto:thenukats.24@gmail.com">Email ↗</a>
       </div>
     </div>
@@ -523,7 +526,8 @@ body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none
         <p>Looking for a 12-16 month mechanical design, manufacturing, robotics or motorsport co-op where I can build real hardware with a real team. If that's you — reach out.</p>
         <div class="contact-cta">
           <a class="btn" href="mailto:thenukats.24@gmail.com">Send an email →</a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/thenukka-l/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+          <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/thenukka-l/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
         </div>
       </div>
       <div>
@@ -799,6 +803,7 @@ Object.keys(skillGroups).forEach(cat=>{
 const projects = [
  {
   "id": "combat",
+  "result": "Built in 4 months, with between-match repairs under 10 minutes, then redesigned to self-right.",
   "wide": true,
   "tag": "UTRA · NOV 2024 — PRESENT",
   "title": "Vertical Spinner Combat Robot",
@@ -874,7 +879,7 @@ const projects = [
       "caption": "Post-match damage analysis before repairs, identified weak points in screw placements, inability to self right and weight balance which caused trouble with driving control"
      }
     ],
-    "body": "Investigated mechanical failures through fabrication and competition testing."
+    "body": "Our first competition exposed four problems: the wheels could not touch the ground when flipped, the aluminum ears bent inward and stopped the weapon, the wide frame and weight distribution made driving difficult, and screw holes near the plate edges could be ripped out on impact."
    },
    {
     "title": "Redesign",
@@ -884,7 +889,7 @@ const projects = [
       "caption": "Redesign of our robot following our first competition. Reduced the width to save weight and reduce easy access points, also ensured the wheels were able to contact the ground when upside down so we can self-right. Chose to redesign upright ears out of carbon-fiber instead of aluminum to prevent them from bending inwards from impact and blocking the weapon. Added TPU forks to the sides to gain better control when attacking opponent robots."
      }
     ],
-    "body": "Redesigned the robot to incorporate a self-righting mechanism within 2 months."
+    "body": "I revised the drive base layout for self-righting, moving the battery forward and rounding the backplate so the wheels could make contact. Within 2 months, our team added self-righting while keeping a compact 3 lb robot."
    }
   ],
   "tools": [
@@ -917,6 +922,7 @@ const projects = [
  },
  {
   "id": "gearbox",
+  "result": "3:1 reduction, assembled in under 4 minutes against a 20-minute limit.",
   "tag": "MIE243 · FALL 2025",
   "title": "Right-Angle Gearbox",
   "blurb": "A fully 3D-printed gearbox with perpendicular offset shafts, a 3:1 reduction, and sub-4-minute assembly.",
@@ -959,7 +965,7 @@ const projects = [
   "role": "Collaborated on gear-train layout, tolerancing, and CAD/BOM coordination with teammates to align fabrication and assembly.",
   "goal": "Design a gearbox using only 3D-printed parts (<6hrs print time) with perpendicular offset output shafts, a 3:1 reduction, no worm gears, and under 20 minutes to assemble. The gearbox was then load tested through hand cranking and via drill at ~2000 rpm",
   "choices": [
-   "Bevel gears for the perpendicular offset shaft layout, achieving the 3:1 reduction with spur gears.",
+   "Bevel gears for the perpendicular offset shaft layout, achieving the 3:1 reduction with 12T and 36T spur gears. The output shafts are also offset, meeting the bonus requirement.",
    "Locking pins integrated into hubs and shafts to prevent slippage under load.",
    "Open-housing design with minimal part count, cutting assembly time to under 4 minutes."
   ],
@@ -1011,6 +1017,7 @@ const projects = [
  },
  {
   "id": "arm",
+  "result": "Shoulder joint design with a 50:1 planetary gearbox, 3:1 belt drive and base-mounted motor.",
   "tag": "MIE243 · FALL 2025",
   "title": "Robotic Arm for Cinematography",
   "blurb": "A 6-DOF camera arm for hobbyist filmmakers — smooth, precise, repeatable motion for under $5k.",
@@ -1049,7 +1056,7 @@ const projects = [
    ]
   ],
   "role": "I owned the vertical arm and shoulder joint — the highest-torque joint in the assembly — from motor selection through motion transmission to ensure stable and repeatable camera motion.",
-  "goal": "Design a robotic arm accessible to hobbyists, balancing performance and cost while delivering smooth, precise motion for filming (min. 6 DOF, 3kg payload, under $5k).",
+  "goal": "Design a robotic arm accessible to hobbyists, balancing performance and cost while delivering smooth, precise motion for filming (min. 6 DOF, 3kg payload, under $5k), while staying compact and portable for different filming spaces.",
   "choices": [
    "High-torque precision motor paired with a 50:1 planetary gearbox for the shoulder joint, sized from torque calculations.",
    "Belt-and-pulley motion transmission at 3:1 reduction, moving the motor to the base to lower the center of gravity.",
@@ -1113,6 +1120,7 @@ const projects = [
  },
  {
   "id": "bridge",
+  "result": "Fell short of the predicted load, which pointed to diaphragm placement.",
   "tag": "CIV102 · FALL 2024",
   "title": "CIV102 Matboard Bridge",
   "blurb": "A 4ft matboard bridge engineered to carry a 400N moving train load across 7 design iterations.",
@@ -1198,6 +1206,7 @@ const projects = [
  },
  {
   "id": "soap",
+  "result": "Working one-button prototype that cut dispensing time by about 20 seconds.",
   "tag": "PRAXIS II · WINTER 2025",
   "title": "Bulk Soap Dispensing @ Karma Co-op",
   "blurb": "A one-button dispensing system that’s 20x faster to start and 7x faster to fill than the existing setup.",
@@ -1290,6 +1299,7 @@ const projects = [
  },
  {
   "id": "chair",
+  "result": "Full-scale chair built from two cardboard sheets with no fasteners or adhesive.",
   "wide": true,
   "tag": "HIGH SCHOOL DESIGN",
   "title": "Cardboard Chair",
@@ -1517,6 +1527,7 @@ function openProject(p){
   body.innerHTML = `
     <h2>${p.title}</h2>
     <p class="ov-overview">${p.blurb}</p>
+    <p class="res"><b>Result:</b> ${p.result}</p>
     <div class="ov-meta-grid">${meta.map(m=>`<div><h5>${m[0]}</h5>${m[1]}</div>`).join('')}</div>
     ${stats ? `<div class="ov-stats">${stats}</div>` : ''}
     <div class="ov-hero"><img id="ovMainImg" data-img="${p.hero}" alt="${p.title}" onclick="openLightbox()">
