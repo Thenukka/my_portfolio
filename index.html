@@ -394,6 +394,18 @@ body::after{content:''; position:fixed; inset:0; z-index:-2; pointer-events:none
 /* cursor gradient on buttons */
 .btn.ghost:hover, .btn.ghost:focus-visible{background:radial-gradient(150px circle at var(--bx,50%) var(--by,50%), rgba(142,195,205,.55), rgba(160,90,150,.35) 55%, rgba(88,14,57,.15)) !important; color:var(--text) !important; border-color:#8EC3CD !important;}
 [data-theme="light"] .btn.ghost:hover, [data-theme="light"] .btn.ghost:focus-visible{color:#580E39 !important;}
+/* project layout: tall feature + 2 stacked + 3 below */
+@media(min-width:901px){
+  .grid-projects{grid-template-columns:repeat(6,minmax(0,1fr)); gap:24px;}
+  .grid-projects .pcard{grid-column:span 2;}
+  .grid-projects .pcard:nth-child(-n+3){grid-column:span 3;}
+  .grid-projects .pcard:first-child{grid-row:span 2; display:flex; flex-direction:column;}
+  .grid-projects .pcard:first-child .pcard-imgwrap{flex:1; aspect-ratio:auto; min-height:420px;}
+  .grid-projects .pcard:first-child .pcard-imgwrap img{position:absolute; inset:0;}
+  .grid-projects .pcard:not(:first-child) .pcard-imgwrap{aspect-ratio:16/10;}
+  .grid-projects .pcard:not(:first-child) h3{font-size:26px;}
+  .grid-projects .pcard:not(:first-child) p{font-size:14px; margin:10px 0 14px;}
+}
 </style>
 </head>
 <body>
@@ -1704,6 +1716,24 @@ document.querySelectorAll('.btn.ghost').forEach(b=>b.addEventListener('pointermo
   b.style.setProperty('--bx',(e.clientX-r.left)+'px');
   b.style.setProperty('--by',(e.clientY-r.top)+'px');
 }));
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const sel='.hero-photo, .photo-block img, .ov-fig img, #ovMainImg, .ov-strip .strip-item img';
+  let cur=null;
+  function reset(){ if(cur){ cur.style.transition='transform 1s ease'; cur.style.transform=''; cur=null; } }
+  document.addEventListener('pointermove',e=>{
+    const el=e.target.closest(sel);
+    if(el!==cur) reset();
+    if(!el) return;
+    cur=el;
+    const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5;
+    el.style.transition='transform .6s ease-out';
+    el.style.transform=`perspective(900px) rotateX(${-y*7}deg) rotateY(${x*7}deg) scale(1.01)`;
+  });
+  document.documentElement.addEventListener('pointerleave',reset);
+})();
 </script>
 </body>
 </html>
